@@ -19,8 +19,6 @@ jobs:
           - ruby-version: "3.3"
             gemfile: gemfiles/activesupport_6.1.gemfile
           - ruby-version: "3.3"
-            gemfile: gemfiles/activesupport_7.0.gemfile
-          - ruby-version: "3.3"
             gemfile: gemfiles/activesupport_7.2.gemfile
 
     name: Ruby ${{ matrix.ruby-version }} (${{ matrix.gemfile }})
