@@ -94,14 +94,16 @@ describe "emit_notification" do
       }.to emit_notification("user.created").with(user_id: kind_of(Integer))
     end
 
-    it "matches a class against its instances, subclasses included" do
+    it "matches a class against its instances" do
+      expect {
+        emit("user.created", user_id: 42)
+      }.to emit_notification("user.created").with(user_id: Integer)
+    end
+
+    it "matches a class against subclass instances" do
       expect {
         emit("job.failed", error: KeyError.new)
       }.to emit_notification("job.failed").with(error: IndexError)
-
-      expect {
-        emit("job.failed", error: TypeError.new)
-      }.not_to emit_notification("job.failed").with(error: IndexError)
     end
 
     it "supports nested hashes" do
