@@ -29,13 +29,14 @@ expect {
 }.to emit_notification("user.created").with(user_id: user.id)
 ```
 
-Values can be embedded RSpec matchers. Nested hashes match exactly; use
+Values can be classes or embedded RSpec matchers. A class matches its
+instances, subclasses included. Nested hashes match exactly; use
 `a_hash_including` for a nested subset:
 
 ```ruby
 expect {
   service.call
-}.to emit_notification("user.created").with(user_id: kind_of(Integer))
+}.to emit_notification("user.created").with(user_id: Integer)
 
 expect {
   service.call
