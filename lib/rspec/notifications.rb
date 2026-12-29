@@ -1,4 +1,4 @@
-require "active_support/isolated_execution_state"
+require "active_support"
 require "active_support/notifications"
 require "rspec/expectations"
 
