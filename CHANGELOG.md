@@ -1,4 +1,4 @@
-## Unreleased
+## 0.1.2 (2026-12-29)
 - Requires Ruby 3.3 or newer.
 - Supports ActiveSupport 6.1 and newer.
 
