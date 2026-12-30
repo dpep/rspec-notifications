@@ -94,6 +94,18 @@ describe "emit_notification" do
       }.to emit_notification("user.created").with(user_id: kind_of(Integer))
     end
 
+    it "matches a class against its instances" do
+      expect {
+        emit("user.created", user_id: 42)
+      }.to emit_notification("user.created").with(user_id: Integer)
+    end
+
+    it "matches a class against subclass instances" do
+      expect {
+        emit("user.created", user_id: 42)
+      }.to emit_notification("user.created").with(user_id: Numeric)
+    end
+
     it "supports nested hashes" do
       expect {
         emit("user.created", user: { id: 42, role: "admin" })
